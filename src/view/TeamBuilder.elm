@@ -7,7 +7,7 @@ import CustomTypes exposing (Build)
 import Dict exposing (Dict(..))
 import GlobalMessage exposing (BuildPanel(..), Msg(..))
 import GlobalModel exposing (Model)
-import Html exposing (Html, button, div, h3, text)
+import Html exposing (Html, button, div, h3, hr, text)
 import Html.Attributes exposing (class, style)
 import Html.Events exposing (onClick)
 import JobModal exposing (modalJobPicker)
@@ -24,14 +24,16 @@ viewBuilder model =
         , modalCharacterPicker model
         , modalSkillPicker model
         , modalJobPicker model
+        , hr [] []
+        , div [ style "display" "flex", style "justify-content" "center" ] [ viewSaveLoad ]
         ]
 
 
 viewSaveLoad : Html Msg
 viewSaveLoad =
     div [ style "margin-bottom" "1rem" ]
-        [ button [ class "btn btn-primary", style "margin-right" "0.5rem", onClick SaveTeam ] [ text "Sauvegarder" ]
-        , button [ class "btn btn-secondary", onClick LoadTeamRequest ] [ text "Charger" ]
+        [ button [ class "btn btn-info", style "margin-right" "0.5rem", onClick LoadTeamRequest ] [ text "Importer Équipe" ]
+        , button [ class "btn btn-success", onClick SaveTeam ] [ text "Exporter Équipe" ]
         ]
 
 
